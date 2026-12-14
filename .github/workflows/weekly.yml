@@ -2,8 +2,10 @@ name: Daily margin report
 
 on:
   schedule:
-    # UTC 09:17 = 日本時間 18:17（月〜金）
-    - cron: '17 9 * * 1-5'
+    # UTC 08:07 = 日本時間 17:07（月〜金）
+    - cron: '7 8 * * 1-5'
+    # UTC 09:37 = 日本時間 18:37（月〜金）予備
+    - cron: '37 9 * * 1-5'
   workflow_dispatch:
 
 permissions:
@@ -41,4 +43,5 @@ jobs:
             exit 0
           fi
           git commit -m 'Update daily margin report'
+          git pull --rebase origin main
           git push origin HEAD:main
